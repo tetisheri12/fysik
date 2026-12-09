@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fysik 4–6 Studieguide: Rörelser och krafter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #ea580c;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    html.dark {
+      --background: #0f172a;
+      --content: #1e293b;
+      --card: #162033;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #f97316;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .en-hint { display: none; }
+    body.show-en .en-hint { display: block; }
+    .en-hint-inline { display: none; }
+    body.show-en .en-hint-inline { display: inline; }
+    .flip-card { perspective: 1000px; }
+    .flip-inner {
+      transition: transform 0.45s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="show-en bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-6 space-y-5">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Spektrum Fysik 4–6 • Kapitel 3</div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Rörelser och krafter – Studieguide</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Läs sammanfattningen, öva begrepp, testa formler, se videor och gör hela övningsprovet!
+        </p>
+        <p class="en-hint text-xs italic text-[var(--primary)] mt-0.5">
+          Motion and Forces – Study Guide: Read the summary, practice vocabulary, try the formulas, watch videos, and take the full practice test!
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <label class="inline-flex items-center gap-2 text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none">
+          <input id="enToggle" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4" />
+          <span>English</span>
+        </label>
+        <button id="themeToggle" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none">
+          🌙 Dark
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn active px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition cursor-pointer" data-tab="study">
+        1. Läs &amp; Förstå <span class="en-hint-inline text-xs opacity-85">(Study)</span>
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition cursor-pointer" data-tab="cards">
+        2. Begreppskort <span class="en-hint-inline text-xs opacity-85">(Flashcards)</span>
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition cursor-pointer" data-tab="labs">
+        3. Räkna &amp; Labba <span class="en-hint-inline text-xs opacity-85">(Labs)</span>
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition cursor-pointer" data-tab="test">
+        4. Övningsprov <span class="en-hint-inline text-xs opacity-85">(Practice Test)</span>
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition cursor-pointer" data-tab="videos">
+        5. Videor <span class="en-hint-inline text-xs opacity-85">(Videos)</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: STUDY GUIDE -->
+    <section id="tab-study" class="tab-panel space-y-4">
+      <!-- Card 1 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs flex items-center justify-center font-bold shrink-0">1</span>
+          <span>Likformig och olikformig rörelse <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Uniform &amp; Non-uniform Motion)</span></span>
+        </h2>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Alla rörelser handlar om tre saker: att <strong>starta</strong>, <strong>hålla igång</strong> och <strong>stanna</strong>.
+          <span class="en-hint text-xs italic mt-1 text-[var(--primary)]">All motion is about three things: starting, keeping going, and stopping. (Even when you sit still, you are moving because the Earth, Moon, and Sun are moving!)</span>
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-sm">Likformig rörelse <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Uniform motion)</span></div>
+            <p class="text-sm">Föremålet rör sig med <strong>samma fart</strong> och i <strong>samma riktning</strong> (rakt fram) hela tiden.</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]">The object moves straight ahead at the exact same speed and in the same direction the whole time.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Exempel: En elsparkcykel som kör rakt fram i exakt samma hastighet, eller en sten i rymden.</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]">Example: An electric scooter going straight at a constant speed, or a rock floating in space.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-sm">Olikformig rörelse <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Non-uniform motion)</span></div>
+            <p class="text-sm">Farten ändras (ökar/minskar), man svänger, eller rör sig på flera sätt samtidigt.</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]">The speed changes (speeds up or slows down), you turn, or you move in several ways at once.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Exempel: Berg-och-dalbana, snowboardåkare som gör volter, hoppa studsmatta, cykla och bromsa.</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]">Example: Rollercoaster, snowboarder doing flips, jumping on a trampoline, cycling and braking.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs flex items-center justify-center font-bold shrink-0">2</span>
+          <span>Sträcka, tid, hastighet och medelhastighet <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Distance, Time &amp; Speed)</span></span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-0.5">
+            <div class="font-semibold">Sträcka (resväg)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Hur långt det är (m eller km)</div>
+            <div class="en-hint text-xs italic text-[var(--primary)]">Distance – how far it is (m or km)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-0.5">
+            <div class="font-semibold">Tid (restid)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Hur lång tid det tar (s eller h)</div>
+            <div class="en-hint text-xs italic text-[var(--primary)]">Time – how long it takes (s or hours)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-0.5">
+            <div class="font-semibold">Hastighet (fart)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Mäts i <strong>m/s</strong> eller <strong>km/h</strong></div>
+            <div class="en-hint text-xs italic text-[var(--primary)]">Speed – measured in m/s or km/h</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--content)] text-center space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Viktig formel till provet / Key Formula</div>
+          <div class="text-base sm:text-lg font-bold font-mono">sträcka = hastighet · tid</div>
+          <div class="text-xs text-[var(--muted-foreground)]">(eller: <span class="font-mono">sträcka = medelhastighet · tid</span>)</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">distance = speed × time (or average speed × time). Example: 10 km/h for 2 hours = 20 km.</div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-sm space-y-1.5">
+          <div class="font-semibold">Skillnaden mellan hastighet och medelhastighet:</div>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>Hastighet</strong> är hur fort du åker just i ett visst ögonblick (den kan gå upp och ner, t.ex. mellan 0 och 20 km/h).</li>
+            <li><strong>Medelhastighet</strong> är den <strong>genomsnittliga</strong> hastigheten under hela resan (t.ex. 5 km på 30 min = 10 km/h i medelhastighet).</li>
+          </ul>
+          <div class="en-hint text-xs italic text-[var(--primary)] pt-1 border-t border-[var(--border)]">
+            <strong>Difference in English:</strong> <em>Speed (hastighet)</em> is how fast you are moving at one exact moment (it can go up and down when you stop or speed up). <em>Average speed (medelhastighet)</em> is your overall average speed across the entire trip.
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Accelerera, bromsa + Trampoline Interactive -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs flex items-center justify-center font-bold shrink-0">3</span>
+          <span>Accelerera, bromsa &amp; Studsmattan <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Accelerating, Braking &amp; Trampoline – Test Q4!)</span></span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--success)]">Accelerera = ÖKA hastigheten</div>
+            <p class="text-xs text-[var(--muted-foreground)]">T.ex. när ett flygplan startar (man trycks bakåt i sätet) eller när man springer snabbare.</p>
+            <div class="en-hint text-xs italic text-[var(--primary)]"><strong>Accelerate = INCREASE speed</strong> (NOT decrease!). Like a plane taking off (you get pushed back into your seat) or running faster.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--error)]">Bromsa = MINSKA hastigheten</div>
+            <p class="text-xs text-[var(--muted-foreground)]">T.ex. när en bil tvärbromsar (kroppen kastas framåt → därför är säkerhetsbälte viktigt!).</p>
+            <div class="en-hint text-xs italic text-[var(--primary)]"><strong>Brake = DECREASE speed.</strong> When a car brakes suddenly, your body keeps moving forward — that is why seatbelts are so important!</div>
+          </div>
+        </div>
+
+        <!-- Interactive Trampoline Stepper -->
+        <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-sm">Klicka dig genom Arvids hopp på studsmattan:</div>
+              <div class="en-hint text-xs italic text-[var(--primary)]">Click each stage of Arvid's trampoline jump (helps you ace Question 4!):</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="trampButtons">
+              <button class="tramp-step px-2.5 py-1 text-xs rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" data-step="0">1. Avstamp (Up)</button>
+              <button class="tramp-step px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer" data-step="1">2. Högst upp (Top)</button>
+              <button class="tramp-step px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer" data-step="2">3. På väg ner (Down)</button>
+              <button class="tramp-step px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer" data-step="3">4. Landning (Land)</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <div class="flex justify-center">
+              <svg id="trampSvg" viewBox="0 0 180 150" class="w-44 h-36">
+                <line x1="25" y1="125" x2="155" y2="125" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <line x1="35" y1="125" x2="35" y2="142" stroke="currentColor" stroke-width="3"/>
+                <line x1="145" y1="125" x2="145" y2="142" stroke="currentColor" stroke-width="3"/>
+                <line x1="150" y1="25" x2="150" y2="75" stroke="var(--warning)" stroke-width="3" />
+                <polygon points="150,82 145,72 155,72" fill="var(--warning)" />
+                <text x="112" y="18" font-size="12" fill="var(--warning)" font-weight="bold">Tyngdkraft</text>
+                <g id="jumperGroup" transform="translate(80, 95)">
+                  <circle cx="0" cy="-18" r="9" fill="var(--primary)" />
+                  <line x1="0" y1="-9" x2="0" y2="10" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="0" y1="-4" x2="-12" y2="-14" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="0" y1="-4" x2="12" y2="-14" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="0" y1="10" x2="-8" y2="22" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="0" y1="10" x2="8" y2="22" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g id="motionArrow"></g>
+              </svg>
+            </div>
+            <div class="sm:col-span-2 space-y-1.5">
+              <div id="trampTitle" class="font-bold text-sm text-[var(--primary)]">Steg 1: På väg upp – Accelererar!</div>
+              <p id="trampDesc" class="text-sm">Mattan skjuter ifrån och Arvid <strong>accelererar</strong> (ökar farten) uppåt. Hela hoppet är en <strong>olikformig rörelse</strong> eftersom farten och riktningen ändras hela tiden.</p>
+              <div id="trampEn" class="en-hint text-xs italic text-[var(--primary)]"><strong>English:</strong> The mat pushes him up so he <strong>accelerates</strong> upward. The whole jump is <strong>non-uniform motion</strong> because both his speed and direction keep changing.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Krafter, Massa, Newtons lagar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs flex items-center justify-center font-bold shrink-0">4</span>
+          <span>Krafter, massa, gravitationskraft &amp; Newtons lagar <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Forces, Mass, Gravity &amp; Newton's Laws)</span></span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold">Massa (kg) <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">– Mass</span></div>
+            <p>Mäts med en <strong>våg</strong> i <strong>kilogram (kg)</strong>. Alla föremål med massa drar i varandra – ju större massa, desto större dragningskraft.</p>
+            <div class="en-hint text-xs italic text-[var(--primary)]">Measured with a <strong>scale (våg)</strong> in <strong>kilograms (kg)</strong>. Everything with mass pulls on everything else — more mass means stronger gravitational pull (that's why the Sun holds the planets in orbit!).</div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold">Kraft / Tyngdkraft (N) <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">– Force / Gravity</span></div>
+            <p>Mäts med en <strong>dynamometer</strong> i enheten <strong>newton (N)</strong>. På jorden gäller:</p>
+            <div class="font-mono font-bold text-center py-1 rounded bg-[var(--card)] border border-[var(--border)]">kraften = massan · 10</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Exempel: 1 kg → 10 N, 2 kg → 20 N, 7 kg → 70 N.</p>
+            <div class="en-hint text-xs italic text-[var(--primary)]">Force is measured with a <strong>dynamometer</strong> in <strong>newtons (N)</strong>. On Earth, multiply mass (kg) by 10 to find the gravitational force in newtons!</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold">Newtons 1:a lag</div>
+            <p class="text-xs">En rörelse fortsätter alltid rakt fram i samma hastighet – om ingen kraft stoppar eller ändrar den (som en sten i rymden).</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]"><strong>Newton's 1st law:</strong> An object keeps moving straight at the same speed forever unless a force stops, speeds up, or turns it (like a rock in space).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold">Newtons 2:a lag</div>
+            <p class="text-xs">Krafter startar, stoppar eller ändrar rörelser. <strong>Större massa ger större kraft</strong> (bowlingklotet slår hårdare i sanden än fjädern).</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]"><strong>Newton's 2nd law:</strong> Forces start, stop, or change motion. <strong>Greater mass gives greater force</strong> (a bowling ball hits sand with much more force than a feather).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold">Fritt fall</div>
+            <p class="text-xs">Bara tyngdkraften påverkar. <strong>Utan luft</strong> faller ett bowlingklot och en fågelfjäder lika fort och landar <strong>samtidigt</strong>!</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]"><strong>Free fall:</strong> Only gravity acts on the object. <strong>Without air resistance</strong>, a bowling ball and a feather fall at the exact same speed and land at the same time!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Friktion -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs flex items-center justify-center font-bold shrink-0">5</span>
+          <span>Friktion – ibland bra, ibland dåligt! <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Friction – Test Q6!)</span></span>
+        </h2>
+        <p class="text-sm">
+          <strong>Friktion</strong> är strävhet mellan två ytor. Friktion finns <strong>alltid</strong> i ytan mellan två material.
+          <span class="en-hint text-xs italic text-[var(--primary)] mt-1"><strong>Friction</strong> is roughness/grip between two surfaces. Friction <strong>always</strong> exists where two materials touch.</span>
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--success)]">Bra med MYCKET friktion <span class="en-hint-inline text-xs font-normal">(When HIGH friction is good):</span></div>
+            <ul class="list-disc pl-5 text-xs space-y-1.5">
+              <li><strong>Bromsa cykeln</strong> – för att kunna stanna innan ett hinder. <span class="en-hint-inline italic text-[var(--primary)]">(Braking a bike so you can stop before an obstacle.)</span></li>
+              <li><strong>Klättra</strong> – för att få bra fäste och inte halka ner. <span class="en-hint-inline italic text-[var(--primary)]">(Climbing so you get grip and don't slip.)</span></li>
+              <li><strong>Målvaktshandskar</strong> – för att få grepp om bollen och inte tappa den. <span class="en-hint-inline italic text-[var(--primary)]">(Goalkeeper gloves to grip the ball.)</span></li>
+              <li><strong>Dubbdäck på is</strong> – så bilen inte sladdar. <span class="en-hint-inline italic text-[var(--primary)]">(Studded tires on icy roads so cars don't skid.)</span></li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--warning)]">Bra med LITE friktion <span class="en-hint-inline text-xs font-normal">(When LOW friction is good):</span></div>
+            <ul class="list-disc pl-5 text-xs space-y-1.5">
+              <li><strong>Åka skidor / pulka</strong> – för att få bra glid och åka snabbt. <span class="en-hint-inline italic text-[var(--primary)]">(Skiing or sledding so you glide fast.)</span></li>
+              <li><strong>Skjuta en innebandyboll</strong> – så bollen rullar lätt och snabbt över golvet. <span class="en-hint-inline italic text-[var(--primary)]">(Shooting a floorball so it glides smoothly across the floor.)</span></li>
+              <li><strong>Åka skridskor</strong> – för att glida smidigt på isen. <span class="en-hint-inline italic text-[var(--primary)]">(Ice skating so you glide smoothly.)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="tab-cards" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Begreppskort – Klicka på kortet för att vända!</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Klara alla 14 kort för att vara helt redo för begreppen på provet.</p>
+            <p class="en-hint text-xs italic text-[var(--primary)]">Flashcards – Click a card to flip it! Master all 14 key terms for the test.</p>
+          </div>
+          <div class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)]">
+            Kan redan: <span id="knownCount" class="text-[var(--success)]">0</span> / <span id="totalCount">14</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="cardProgressBar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Card Display -->
+        <div id="flashcard" class="flip-card w-full min-h-[220px] cursor-pointer select-none">
+          <div class="flip-inner relative w-full min-h-[220px]">
+            <div class="flip-front absolute inset-0 rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-6 flex flex-col items-center justify-center text-center space-y-2">
+              <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Begrepp <span id="cardNum">1 / 14</span></div>
+              <div id="cardFront" class="text-xl sm:text-2xl font-bold"></div>
+              <div id="cardFrontEn" class="en-hint text-sm italic text-[var(--primary)]"></div>
+              <div class="text-xs text-[var(--muted-foreground)] pt-2">Klicka för att se svaret <span class="en-hint-inline">(Click to flip)</span></div>
+            </div>
+            <div class="flip-back absolute inset-0 rounded-xl border-2 border-[var(--success)] bg-[var(--card)] p-6 flex flex-col items-center justify-center text-center space-y-2">
+              <div class="text-xs uppercase tracking-wider text-[var(--success)] font-semibold">Förklaring / Explanation</div>
+              <div id="cardBack" class="text-sm sm:text-base font-medium max-w-lg"></div>
+              <div id="cardBackEn" class="en-hint text-xs sm:text-sm italic text-[var(--primary)] max-w-lg pt-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="prevCard" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm font-medium cursor-pointer">← Föregående</button>
+          <div class="flex gap-2">
+            <button id="markPractice" class="px-3.5 py-2 rounded-lg border border-[var(--warning)] text-[var(--warning)] bg-[var(--card)] text-xs sm:text-sm font-semibold cursor-pointer">Öva igen <span class="en-hint-inline text-xs">(Again)</span></button>
+            <button id="markKnown" class="px-3.5 py-2 rounded-lg bg-[var(--success)] text-white text-xs sm:text-sm font-semibold cursor-pointer">Kan jag! ✓ <span class="en-hint-inline text-xs">(Got it)</span></button>
+          </div>
+          <button id="nextCard" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm font-medium cursor-pointer">Nästa →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE LABS -->
+    <section id="tab-labs" class="tab-panel hidden space-y-4">
+      <!-- Lab 1: Speed / Distance -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Labb 1: Sträcka = hastighet · tid</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Dra i reglagen och se hur sträckan ändras! Perfekt träning inför provfråga 2.</p>
+          <p class="en-hint text-xs italic text-[var(--primary)]">Move the sliders to see how distance = speed × time works! Great practice for Test Question 2.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span>Medelhastighet <span class="en-hint-inline text-[var(--primary)]">(Average speed)</span></span>
+                <span id="speedVal" class="font-mono font-bold">150 km/h</span>
+              </div>
+              <input id="speedSlider" type="range" min="10" max="200" step="10" value="150" class="w-full accent-[var(--primary)]" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span>Restid <span class="en-hint-inline text-[var(--primary)]">(Travel time)</span></span>
+                <span id="timeVal" class="font-mono font-bold">3 timmar</span>
+              </div>
+              <input id="timeSlider" type="range" min="1" max="8" step="1" value="3" class="w-full accent-[var(--primary)]" />
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col justify-center items-center text-center space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Uträkning <span class="en-hint-inline">(Calculation)</span></div>
+            <div id="distFormula" class="font-mono text-sm">150 km/h · 3 h</div>
+            <div id="distResult" class="text-2xl font-bold text-[var(--primary)]">450 km</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Mass & Gravity Force -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Labb 2: Våg (kg) vs Dynamometer (N)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Välj ett föremål och se skillnaden mellan <strong>massa</strong> (våg) och <strong>tyngdkraft</strong> (dynamometer). Formel: <span class="font-mono">kraften = massan · 10</span></p>
+          <p class="en-hint text-xs italic text-[var(--primary)]">Pick an object to see the difference between <strong>mass</strong> (measured on a scale in kg) and <strong>gravitational force</strong> (measured with a dynamometer in newtons, N). Formula: force = mass × 10.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="objectBtns">
+          <button class="obj-btn px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer" data-mass="1">Vikt (1 kg)</button>
+          <button class="obj-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer" data-mass="4">Katt / Cat (4 kg)</button>
+          <button class="obj-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer" data-mass="7">Bebis / Baby (7 kg)</button>
+          <button class="obj-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer" data-mass="5">Skolväska / Backpack (5 kg)</button>
+          <button class="obj-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer" data-mass="6">Bowlingklot / Bowling ball (6 kg)</button>
+          <button class="obj-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer" data-mass="40">Elev / Student (40 kg)</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-center space-y-1">
+            <div class="text-xs uppercase tracking-wide text-[var(--muted-foreground)]">Vågen visar (Massa / Mass)</div>
+            <div id="scaleMass" class="text-2xl font-bold">1 kg</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Enhet: kilogram (kg)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-center space-y-1">
+            <div class="text-xs uppercase tracking-wide text-[var(--muted-foreground)]">Dynamometern visar (Kraft / Force)</div>
+            <div id="dynoForce" class="text-2xl font-bold text-[var(--primary)]">10 N</div>
+            <div id="dynoCalc" class="text-xs font-mono text-[var(--muted-foreground)]">1 · 10 = 10 N (newton)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Math Quiz Generator -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold">Snabbträning: Räkna ut! <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(Quick Math Drill)</span></h2>
+          <button id="newDrillBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer">Ny uppgift ↻</button>
+        </div>
+        <p id="drillQuestion" class="text-sm font-medium"></p>
+        <p id="drillQuestionEn" class="en-hint text-xs italic text-[var(--primary)]"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="drillInput" type="number" placeholder="Ditt svar..." class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm w-36" />
+          <span id="drillUnit" class="text-sm font-semibold"></span>
+          <button id="checkDrillBtn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">Rätta <span class="en-hint-inline text-xs">(Check)</span></button>
+        </div>
+        <div id="drillFeedback" class="text-sm font-medium hidden"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRACTICE TEST -->
+    <section id="tab-test" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Kapitelprov: Rörelser och krafter</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Samma 6 frågor som på provet! Testa dig själv och jämför med facit &amp; tips för högre nivå.</p>
+          <p class="en-hint text-xs italic text-[var(--primary)]">The exact 6 questions from the chapter test! Practice writing your answers in Swedish and check the answer key + top-grade tips.</p>
+        </div>
+        <button id="resetTestBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer">Börja om (Reset)</button>
+      </div>
+
+      <!-- Question 1 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <div class="font-bold text-sm sm:text-base">1. Vilka meningar är rätt och vilka är fel? Sätt kryss.</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">Which sentences are True (Rätt) and which are False (Fel)?</div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-xs text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2">Påstående</th>
+                <th class="py-2 px-3 text-center">Rätt</th>
+                <th class="py-2 px-3 text-center">Fel</th>
+                <th class="py-2 pl-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="q1Body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+        <div class="space-y-1.5 pt-2">
+          <label class="block text-xs font-semibold">Skriv om de meningar som är fel så att de blir rätt:</label>
+          <div class="en-hint text-xs italic text-[var(--primary)]">Rewrite the false sentences so that they become true.</div>
+          <textarea id="q1Rewrite" rows="2" placeholder="Skriv om de felaktiga meningarna här..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <button id="checkQ1" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Rätta fråga 1</button>
+          <span id="q1Score" class="text-xs font-semibold"></span>
+        </div>
+        <div id="q1Facit" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--success)]">Facit – omskrivna meningar (Corrected sentences):</div>
+          <div>• <strong>Massa mäts med en våg</strong> (eller: <em>Kraft mäts med en dynamometer</em>).</div>
+          <div class="en-hint italic text-[var(--primary)]">Mass is measured with a scale (or: Force is measured with a dynamometer).</div>
+          <div>• <strong>Att accelerera betyder att öka farten</strong> (eller: <em>Att bromsa betyder att minska farten</em>).</div>
+          <div class="en-hint italic text-[var(--primary)]">To accelerate means to increase speed (or: To brake means to decrease speed).</div>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <div class="font-bold text-sm sm:text-base">2. Du åker tåg från Göteborg till Stockholm. Tågets medelhastighet är 150 km/h och resan tar 3 timmar.</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">You take a train from Gothenburg to Stockholm. The train's average speed is 150 km/h and the trip takes 3 hours.</div>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-medium">a) Hur lång är sträckan mellan Göteborg och Stockholm? <span class="en-hint-inline text-xs italic text-[var(--primary)]">(How long is the distance?)</span></label>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="q2aInput" type="number" placeholder="Svar..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm w-32" />
+            <span class="text-sm font-semibold">km</span>
+            <button id="checkQ2a" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Rätta 2a</button>
+            <span id="q2aFeedback" class="text-xs font-semibold"></span>
+          </div>
+        </div>
+        <div class="space-y-2 pt-1">
+          <label class="block text-sm font-medium">b) Förklara skillnaden mellan medelhastighet och hastighet. <span class="en-hint-inline text-xs italic text-[var(--primary)]">(Explain the difference between average speed and speed.)</span></label>
+          <textarea id="q2bInput" rows="2" placeholder="Skriv din förklaring här..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+          <button class="toggle-facit px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold cursor-pointer" data-target="q2Facit">Visa facit (2b)</button>
+          <div id="q2Facit" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+            <div class="font-bold text-[var(--success)]">Facit 2b:</div>
+            <p><strong>Hastighet</strong> är hur fort tåget kör just i ett visst ögonblick (den kan variera – ibland fort, ibland långsamt, ibland stilla). <strong>Medelhastighet</strong> är den genomsnittliga hastigheten för hela resan.</p>
+            <p class="en-hint italic text-[var(--primary)]"><strong>English:</strong> Speed (hastighet) is how fast the train is moving at one specific moment (it changes along the way). Average speed (medelhastighet) is the overall average speed for the whole trip.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <div class="font-bold text-sm sm:text-base">3. Vad kännetecknar en likformig rörelse? Ge ett exempel på en likformig rörelse.</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">What characterizes uniform motion (likformig rörelse)? Give one example.</div>
+        </div>
+        <textarea id="q3Input" rows="3" placeholder="Skriv vad som kännetecknar en likformig rörelse och ge ett exempel..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+        <button class="toggle-facit px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold cursor-pointer" data-target="q3Facit">Visa facit &amp; checklista</button>
+        <div id="q3Facit" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--success)]">Facit – fick du med båda delarna?</div>
+          <div>✓ Föremålet har <strong>samma fart (hastighet)</strong> och <strong>samma riktning</strong> (rakt fram) hela tiden.</div>
+          <div>✓ Ett exempel: t.ex. en elsparkcykel som kör rakt fram i samma hastighet, eller en sten som rör sig i rymden utan att något påverkar den.</div>
+          <div class="en-hint italic text-[var(--primary)]"><strong>English:</strong> Uniform motion means the object moves at the <strong>same speed</strong> and in the <strong>same direction</strong> (straight ahead) the whole time. Example: an e-scooter going straight at a constant speed, or a rock moving in space.</div>
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <div class="font-bold text-sm sm:text-base">4. Arvid hoppar studsmatta. Beskriv rörelsen med hjälp av begreppen:</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">Arvid is jumping on a trampoline. Describe (and draw on the paper test) his motion using all 4 words:</div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs" id="q4Badges">
+          <span data-word="olikformig" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] font-medium">olikformig rörelse <span class="en-hint-inline opacity-75">(non-uniform)</span></span>
+          <span data-word="accelerer" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] font-medium">accelerera <span class="en-hint-inline opacity-75">(accelerate)</span></span>
+          <span data-word="broms" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] font-medium">bromsa <span class="en-hint-inline opacity-75">(brake)</span></span>
+          <span data-word="tyngdkraft" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] font-medium">tyngdkraft <span class="en-hint-inline opacity-75">(gravity)</span></span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">Tips: Orden lyser upp grönt automatiskt när du skriver dem i textrutan! <span class="en-hint-inline italic text-[var(--primary)]">(Words turn green as you type them!)</span></p>
+        <textarea id="q4Input" rows="4" placeholder="Beskriv vad som händer på väg upp, högst upp, på väg ner och vid landningen..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+        <button class="toggle-facit px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold cursor-pointer" data-target="q4Facit">Visa exempelsvar (Högre nivå)</button>
+        <div id="q4Facit" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--success)]">Exempelsvar på högre nivå (Top-grade model answer):</div>
+          <p>Arvid utför en <strong>olikformig rörelse</strong>, eftersom han rör sig på flera sätt samtidigt. På väg upp i luften <strong>accelererar</strong> rörelsen. Innan Arvid vänder <strong>bromsas</strong> rörelsen upp (av tyngdkraften) och han blir stillastående ett ögonblick. Sedan <strong>accelererar</strong> rörelsen på väg ner mot mattan igen eftersom jordens <strong>tyngdkraft</strong> (gravitationskraft) drar honom nedåt. När Arvid landar på mattan <strong>bromsas</strong> rörelsen till slut upp igen.</p>
+          <p class="en-hint italic text-[var(--primary)]"><strong>English:</strong> Arvid does non-uniform motion because his speed and direction change. Going up, he accelerates. Near the top, gravity brakes him until he stops for a split second. Going down, gravity pulls him so he accelerates again. When he lands on the mat, his motion is braked again. (Remember to draw arrows up &amp; down on the paper test!)</p>
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <div class="font-bold text-sm sm:text-base">5. Två kompisar har slagit vad om vilken tvåhjuling som har kortast bromssträcka: en elskoter eller en elcykel? Planera hur de ska undersöka det.</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">Two friends made a bet on which has the shortest braking distance: an e-scooter or an e-bike. Plan a fair experiment to test it.</div>
+        </div>
+        <textarea id="q5Input" rows="4" placeholder="Beskriv VAR de ska testa och HUR de ska göra så att jämförelsen blir rättvis..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+        <button class="toggle-facit px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold cursor-pointer" data-target="q5Facit">Visa checklista för högre nivå</button>
+        <div id="q5Facit" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--success)]">Så får du Svar på högre nivå (How to get top marks):</div>
+          <div>1. <strong>Var?</strong> Välj en säker, plan plats utan trafik med <strong>samma underlag</strong> (t.ex. torr asfalt på en skolgård). <span class="en-hint-inline italic text-[var(--primary)]">(Where? Same flat, safe surface like dry asphalt.)</span></div>
+          <div>2. <strong>Samma villkor (rättvist test):</strong> Samma person kör, i exakt <strong>samma hastighet</strong> (t.ex. 15 km/h), och börjar bromsa vid exakt <strong>samma märke/linje</strong>. <span class="en-hint-inline italic text-[var(--primary)]">(Fair test: same rider, same speed, brake at the exact same chalk line.)</span></div>
+          <div>3. <strong>Mäta:</strong> Mät med <strong>måttband</strong> från bromslinjen fram till där fordonet stannar helt. <span class="en-hint-inline italic text-[var(--primary)]">(Measure the braking distance with a measuring tape.)</span></div>
+          <div>4. <strong>Upprepa och jämför:</strong> Gör testet flera gånger (t.ex. 3 gånger per fordon) och jämför resultaten. <span class="en-hint-inline italic text-[var(--primary)]">(Repeat several times and compare!)</span></div>
+        </div>
+      </div>
+
+      <!-- Question 6 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <div class="font-bold text-sm sm:text-base">6. Skriv minst två exempel på när det är bra med friktion och två exempel på när det inte är bra med friktion. Motivera dina svar!</div>
+          <div class="en-hint text-xs italic text-[var(--primary)]">Write at least 2 examples where friction is GOOD and 2 examples where friction is NOT good. Explain WHY for each one!</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-[var(--success)]">Bra med friktion (2 exempel + varför):</label>
+            <textarea id="q6Good" rows="3" placeholder="1. ... för att ...&#10;2. ... för att ..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-[var(--warning)]">Inte bra med friktion (2 exempel + varför):</label>
+            <textarea id="q6Bad" rows="3" placeholder="1. ... för att ...&#10;2. ... för att ..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm"></textarea>
+          </div>
+        </div>
+        <button class="toggle-facit px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold cursor-pointer" data-target="q6Facit">Visa facit (Högre nivå)</button>
+        <div id="q6Facit" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--success)]">Viktigt för högre nivå: Förklara VARFÖR ("för att...")!</div>
+          <div><strong>Bra med friktion:</strong> Bromsa cykeln (för att stanna innan ett hinder), klättra (för att få fäste), målvaktshandskar (för att inte tappa bollen), dubbdäck på is (för att inte halka/sladda).</div>
+          <div><strong>Inte bra med friktion:</strong> Åka pulka (för att åka snabbt i backen), åka skidor (för att få bra glid), skjuta innebandyboll (för att bollen ska rulla lätt över golvet).</div>
+          <div class="en-hint italic text-[var(--primary)]"><strong>English tip:</strong> Don't just list examples — always add <em>"för att..." ("because...")</em> to explain why friction helps or hurts in each case!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: YOUTUBE VIDEOS -->
+    <section id="tab-videos" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm">
+        <h2 class="text-base sm:text-lg font-bold">Videor på engelska <span class="en-hint-inline text-xs font-normal text-[var(--primary)]">(English YouTube Videos)</span></h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">Korta, tydliga filmer som förklarar allt i kapitlet: tyngdkraft, fritt fall (bowlingklotet och fjädern!), Newtons första lag och friktion.</p>
+        <p class="en-hint text-xs italic text-[var(--primary)] mt-0.5">Short, kid-friendly English videos matching every topic in Chapter 3 — including the exact bowling ball &amp; feather vacuum experiment from the textbook!</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Video 1: Free Fall Bowling Ball & Feather -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-[var(--content)]">
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/E43-CfukEgs" title="Brian Cox visits the world's biggest vacuum - BBC" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">Fritt fall • Free Fall (Page 7)</div>
+              <div class="font-bold text-sm">Bowling Ball &amp; Feather in a Vacuum (BBC)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">The exact experiment from the book: without air resistance, a heavy bowling ball and feathers hit the ground at the exact same time!</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=E43-CfukEgs" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+          </div>
+        </div>
+
+        <!-- Video 2: Newton's First Law -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-[var(--content)]">
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/adLj6kygwds" title="What Is Newton's First Law Of Motion? - Dr. Binocs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">Newtons första lag • Newton's 1st Law (Page 5)</div>
+              <div class="font-bold text-sm">Newton's First Law of Motion (Dr. Binocs)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Explains why moving objects keep moving straight at the same speed unless a force stops or changes them.</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=adLj6kygwds" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+          </div>
+        </div>
+
+        <!-- Video 3: Defining Gravity (Crash Course Kids) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-[var(--content)]">
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/ljRlB6TuMOU" title="Defining Gravity: Crash Course Kids #4.1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">Tyngdkraft • Gravity (Page 6)</div>
+              <div class="font-bold text-sm">Defining Gravity (Crash Course Kids #4.1)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Clear 3-minute explanation of how gravity pulls objects toward Earth and how mass creates gravitational pull.</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=ljRlB6TuMOU" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+          </div>
+        </div>
+
+        <!-- Video 4: What Is Gravity (Dr. Binocs) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-[var(--content)]">
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/suQDwZcnJdg" title="What Is Gravity? - The Dr. Binocs Show" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-3.5 space-y-1 flex-1 flex-col flex justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">Gravitationskraft &amp; Newton • Gravity &amp; Planets (Page 6)</div>
+              <div class="font-bold text-sm">What Is Gravity? (The Dr. Binocs Show)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">How Isaac Newton discovered gravity and why the Sun's huge mass keeps planets in orbit.</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=suQDwZcnJdg" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+          </div>
+        </div>
+
+        <!-- Video 5: Introduction to Friction -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-[var(--content)]">
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/9g722g9Gflg" title="Introduction to Friction for Children - Free School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">Friktion • Good &amp; Bad Friction (Page 8 &amp; Q6)</div>
+              <div class="font-bold text-sm">Introduction to Friction for Children (Free School)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Everyday examples of when we want high friction (braking, walking) vs. low friction (sliding).</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=9g722g9Gflg" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+          </div>
+        </div>
+
+        <!-- Video 6: Sledding & Low Friction -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-[var(--content)]">
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/cM0oZ-hGg8o" title="The Fastest Sled Ride Ever! - SciShow Kids" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">Lite friktion • Low Friction &amp; Sledding (Q6)</div>
+              <div class="font-bold text-sm">The Fastest Sled Ride Ever! (SciShow Kids)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Fun look at how reducing friction makes sledding faster — directly matching the sledding example in the test answer key!</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=cM0oZ-hGg8o" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    });
+
+    // English helper toggle (ON by default)
+    document.getElementById('enToggle').addEventListener('change', (e) => {
+      document.body.classList.toggle('show-en', e.target.checked);
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabPanels.forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Trampoline stepper
+    const trampData = [
+      {
+        y: 95,
+        arrow: '<line x1="45" y1="105" x2="45" y2="60" stroke="var(--success)" stroke-width="3"/><polygon points="45,52 40,62 50,62" fill="var(--success)"/>',
+        title: 'Steg 1: På väg upp – Accelererar!',
+        desc: 'Mattan skjuter ifrån och Arvid <strong>accelererar</strong> (ökar farten) uppåt. Hela hoppet är en <strong>olikformig rörelse</strong> eftersom farten och riktningen ändras hela tiden.',
+        en: 'English: The mat pushes him up so he accelerates upward. The whole jump is non-uniform motion because both speed and direction change.'
+      },
+      {
+        y: 35,
+        arrow: '<circle cx="45" cy="40" r="5" fill="var(--error)"/><text x="20" y="60" font-size="12" fill="var(--error)" font-weight="bold">Stilla 1 sek</text>',
+        title: 'Steg 2: Högst upp – Bromsas och vänder!',
+        desc: 'Innan Arvid vänder <strong>bromsas</strong> rörelsen upp av jordens <strong>tyngdkraft</strong> och han blir stillastående ett kort ögonblick allra högst upp.',
+        en: 'English: Gravity brakes his upward motion until he stops for a split second at the very top before turning around.'
+      },
+      {
+        y: 72,
+        arrow: '<line x1="45" y1="50" x2="45" y2="95" stroke="var(--success)" stroke-width="3"/><polygon points="45,103 40,93 50,93" fill="var(--success)"/>',
+        title: 'Steg 3: På väg ner – Accelererar igen!',
+        desc: 'Nu drar jordens <strong>tyngdkraft</strong> (gravitationskraft) Arvid nedåt mot studsmattan, så han <strong>accelererar</strong> (farten ökar) på väg ner.',
+        en: 'English: Earth’s gravity pulls him back down toward the trampoline, so he accelerates downward.'
+      },
+      {
+        y: 108,
+        arrow: '<line x1="45" y1="115" x2="45" y2="95" stroke="var(--error)" stroke-width="3"/><polygon points="45,88 40,98 50,98" fill="var(--error)"/>',
+        title: 'Steg 4: Landning – Bromsas upp!',
+        desc: 'När Arvid landar på studsmattan <strong>bromsas</strong> rörelsen till slut upp av mattan igen.',
+        en: 'English: When he lands on the trampoline, the mat brakes his motion again.'
+      }
+    ];
+    document.querySelectorAll('.tramp-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.step);
+        document.querySelectorAll('.tramp-step').forEach(b => {
+          b.className = 'tramp-step px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+        });
+        btn.className = 'tramp-step px-2.5 py-1 text-xs rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+        const d = trampData[idx];
+        document.getElementById('jumperGroup').setAttribute('transform', `translate(80, ${d.y})`);
+        document.getElementById('motionArrow').innerHTML = d.arrow;
+        document.getElementById('trampTitle').textContent = d.title;
+        document.getElementById('trampDesc').innerHTML = d.desc;
+        document.getElementById('trampEn').textContent = d.en;
+      });
+    });
+    document.getElementById('motionArrow').innerHTML = trampData[0].arrow;
+
+    // Flashcards (with localStorage persistence)
+    const cards = [
+      { f: 'Likformig rörelse', fe: 'Uniform motion', b: 'En rörelse som går rakt fram med samma fart (hastighet) och samma riktning hela tiden.', be: 'Moving straight ahead at the exact same speed and direction the whole time.' },
+      { f: 'Olikformig rörelse', fe: 'Non-uniform motion', b: 'När farten ändras (ökar/minskar), när man svänger eller rör sig på flera sätt samtidigt (t.ex. berg-och-dalbana, studsmatta).', be: 'Speed or direction changes, or moving in several ways at once (e.g., rollercoaster, trampoline).' },
+      { f: 'sträcka = hastighet · tid', fe: 'distance = speed × time', b: 'Formeln för att räkna ut hur långt man kommer. Exempel: 150 km/h i 3 timmar = 450 km.', be: 'Formula to find distance. Example: 150 km/h for 3 hours = 450 km.' },
+      { f: 'Medelhastighet', fe: 'Average speed', b: 'Den genomsnittliga hastigheten under en hel resa (även om man kör snabbare ibland och långsammare ibland).', be: 'The overall average speed across the entire trip, even if your speed went up and down.' },
+      { f: 'Accelerera', fe: 'Accelerate', b: 'Att ÖKA hastigheten (t.ex. gasa, springa fortare, flygplan vid start).', be: 'To INCREASE speed (e.g., speeding up, plane taking off).' },
+      { f: 'Bromsa', fe: 'Brake / Decelerate', b: 'Att MINSKA hastigheten (t.ex. bromsa cykeln eller bilen).', be: 'To DECREASE speed (e.g., braking a bike or car).' },
+      { f: 'Newtons första lag', fe: "Newton's 1st law", b: 'En rörelse fortsätter alltid rakt fram i samma hastighet – om ingen kraft stoppar eller påverkar den (t.ex. en sten i rymden).', be: 'Motion continues straight at the same speed forever unless a force stops or changes it (like a rock in space).' },
+      { f: 'Tyngdkraft / Gravitationskraft', fe: 'Gravity', b: 'Dragningskraften mellan föremål med massa. Ju större massa, desto större dragningskraft. Jordens tyngdkraft drar allt mot marken.', be: 'Gravitational pull between objects with mass. More mass = stronger pull. Earth’s gravity pulls everything down.' },
+      { f: 'Massa & Våg', fe: 'Mass & Scale', b: 'Massa mäts i kilogram (kg) med hjälp av en VÅG.', be: 'Mass is measured in kilograms (kg) using a scale (våg).' },
+      { f: 'Kraft & Dynamometer', fe: 'Force & Dynamometer', b: 'Kraft mäts i enheten newton (N) med hjälp av en DYNAMOMETER.', be: 'Force is measured in newtons (N) using a dynamometer.' },
+      { f: 'kraften = massan · 10', fe: 'force = mass × 10', b: 'På jorden räknar man ut tyngdkraften i newton genom att gångra massan (kg) med 10. Exempel: 7 kg = 70 N.', be: 'On Earth, multiply mass in kg by 10 to get gravitational force in newtons (N). Example: 7 kg = 70 N.' },
+      { f: 'Fritt fall', fe: 'Free fall', b: 'När bara jordens gravitation påverkar ett fallande föremål. Utan luft landar ett bowlingklot och en fjäder SAMTIDIGT.', be: 'When only gravity pulls a falling object. Without air resistance, a bowling ball and a feather hit the ground at the exact same time.' },
+      { f: 'Friktion', fe: 'Friction', b: 'Strävhet mellan två ytor. Finns alltid mellan två material. Bra när man ska bromsa eller klättra; dåligt när man vill glida snabbt på skidor.', be: 'Roughness between two surfaces; always present where two materials touch. Good for braking/climbing; bad for sliding/skiing.' },
+      { f: 'Newtons andra lag', fe: "Newton's 2nd law", b: 'Krafter skapar och ändrar rörelser. Större massa ger större kraft (ett tungt klot slår i sanden med större kraft än en fjäder).', be: 'Forces start, stop, or change motion. Greater mass produces greater force (a heavy ball hits sand harder than a feather).' }
+    ];
+    let cardIdx = 0;
+    const savedKnown = JSON.parse(localStorage.getItem('fysik_kap3_known') || '[]');
+    const knownSet = new Set(savedKnown);
+    const fcEl = document.getElementById('flashcard');
+
+    function saveKnown() {
+      localStorage.setItem('fysik_kap3_known', JSON.stringify([...knownSet]));
+    }
+    function renderCard() {
+      fcEl.classList.remove('flipped');
+      const c = cards[cardIdx];
+      document.getElementById('cardNum').textContent = `${cardIdx + 1} / ${cards.length}`;
+      document.getElementById('cardFront').textContent = c.f;
+      document.getElementById('cardFrontEn').textContent = c.fe;
+      document.getElementById('cardBack').textContent = c.b;
+      document.getElementById('cardBackEn').textContent = c.be;
+      document.getElementById('knownCount').textContent = knownSet.size;
+      document.getElementById('totalCount').textContent = cards.length;
+      document.getElementById('cardProgressBar').style.width = `${(knownSet.size / cards.length) * 100}%`;
+    }
+    fcEl.addEventListener('click', () => fcEl.classList.toggle('flipped'));
+    document.getElementById('prevCard').addEventListener('click', () => { cardIdx = (cardIdx - 1 + cards.length) % cards.length; renderCard(); });
+    document.getElementById('nextCard').addEventListener('click', () => { cardIdx = (cardIdx + 1) % cards.length; renderCard(); });
+    document.getElementById('markKnown').addEventListener('click', () => { knownSet.add(cardIdx); saveKnown(); cardIdx = (cardIdx + 1) % cards.length; renderCard(); });
+    document.getElementById('markPractice').addEventListener('click', () => { knownSet.delete(cardIdx); saveKnown(); cardIdx = (cardIdx + 1) % cards.length; renderCard(); });
+    renderCard();
+
+    // Lab 1: Speed/Distance
+    const speedSlider = document.getElementById('speedSlider');
+    const timeSlider = document.getElementById('timeSlider');
+    function updateDistLab() {
+      const v = Number(speedSlider.value);
+      const t = Number(timeSlider.value);
+      document.getElementById('speedVal').textContent = `${v} km/h`;
+      document.getElementById('timeVal').textContent = `${t} ${t === 1 ? 'timme' : 'timmar'}`;
+      document.getElementById('distFormula').textContent = `${v} km/h · ${t} h`;
+      document.getElementById('distResult').textContent = `${v * t} km`;
+    }
+    speedSlider.addEventListener('input', updateDistLab);
+    timeSlider.addEventListener('input', updateDistLab);
+    updateDistLab();
+
+    // Lab 2: Mass/Force
+    document.querySelectorAll('.obj-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.obj-btn').forEach(b => {
+          b.className = 'obj-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium cursor-pointer';
+        });
+        btn.className = 'obj-btn px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer';
+        const m = Number(btn.dataset.mass);
+        document.getElementById('scaleMass').textContent = `${m} kg`;
+        document.getElementById('dynoForce').textContent = `${m * 10} N`;
+        document.getElementById('dynoCalc').textContent = `${m} · 10 = ${m * 10} N (newton)`;
+      });
+    });
+
+    // Quick Math Drill
+    let currentDrill = null;
+    function newDrill() {
+      const type = Math.random() < 0.5 ? 'dist' : 'force';
+      if (type === 'dist') {
+        const speeds = [5, 10, 20, 50, 80, 100, 120, 150];
+        const times = [2, 3, 4, 5];
+        const v = speeds[Math.floor(Math.random() * speeds.length)];
+        const t = times[Math.floor(Math.random() * times.length)];
+        currentDrill = {
+          q: `En resa har medelhastigheten ${v} km/h och tar ${t} timmar. Hur lång är sträckan?`,
+          qe: `English: A trip has an average speed of ${v} km/h and takes ${t} hours. How long is the distance?`,
+          ans: v * t,
+          unit: 'km',
+          explain: `${v} · ${t} = ${v * t} km`
+        };
+      } else {
+        const masses = [2, 3, 5, 7, 9, 12, 25, 35];
+        const m = masses[Math.floor(Math.random() * masses.length)];
+        currentDrill = {
+          q: `Ett föremål har massan ${m} kg på en våg. Hur stor är jordens tyngdkraft på föremålet?`,
+          qe: `English: An object has a mass of ${m} kg on a scale. How strong is Earth's gravitational force on it?`,
+          ans: m * 10,
+          unit: 'N',
+          explain: `${m} · 10 = ${m * 10} N`
+        };
+      }
+      document.getElementById('drillQuestion').textContent = currentDrill.q;
+      document.getElementById('drillQuestionEn').textContent = currentDrill.qe;
+      document.getElementById('drillUnit').textContent = currentDrill.unit;
+      document.getElementById('drillInput').value = '';
+      document.getElementById('drillFeedback').classList.add('hidden');
+    }
+    document.getElementById('newDrillBtn').addEventListener('click', newDrill);
+    document.getElementById('checkDrillBtn').addEventListener('click', () => {
+      const val = Number(document.getElementById('drillInput').value);
+      const fb = document.getElementById('drillFeedback');
+      fb.classList.remove('hidden');
+      if (val === currentDrill.ans) {
+        fb.textContent = `Rätt! Snyggt jobbat! / Correct! (${currentDrill.explain})`;
+        fb.className = 'text-sm font-semibold text-[var(--success)]';
+      } else {
+        fb.textContent = `Nästan! Rätt svar är ${currentDrill.ans} ${currentDrill.unit} (${currentDrill.explain}).`;
+        fb.className = 'text-sm font-semibold text-[var(--error)]';
+      }
+    });
+    newDrill();
+
+    // Practice Test Q1
+    const q1Items = [
+      { text: 'Dragningskraft mäts i enheten N (newton).', en: 'Gravitational force is measured in newtons (N).', ans: 'ratt' },
+      { text: 'Massa mäts med en dynamometer.', en: 'Mass is measured with a dynamometer.', ans: 'fel' },
+      { text: 'Att accelerera betyder att minska farten.', en: 'To accelerate means to decrease speed.', ans: 'fel' },
+      { text: 'Krafter skapar och ändrar rörelser.', en: 'Forces create and change motion.', ans: 'ratt' },
+      { text: 'Friktion finns alltid i ytan mellan två material.', en: 'Friction always exists on the surface between two materials.', ans: 'ratt' }
+    ];
+    function renderQ1() {
+      const tbody = document.getElementById('q1Body');
+      tbody.innerHTML = q1Items.map((item, i) => `
+        <tr>
+          <td class="py-2.5 pr-2">
+            <div>${item.text}</div>
+            <div class="en-hint text-xs italic text-[var(--primary)]">${item.en}</div>
+          </td>
+          <td class="py-2.5 px-3 text-center"><input type="radio" name="q1_${i}" value="ratt" class="accent-[var(--primary)] w-4 h-4 cursor-pointer" /></td>
+          <td class="py-2.5 px-3 text-center"><input type="radio" name="q1_${i}" value="fel" class="accent-[var(--primary)] w-4 h-4 cursor-pointer" /></td>
+          <td id="q1_st_${i}" class="py-2.5 pl-2 text-xs font-semibold"></td>
+        </tr>
+      `).join('');
+    }
+    renderQ1();
+
+    document.getElementById('checkQ1').addEventListener('click', () => {
+      let correct = 0;
+      q1Items.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q1_${i}"]:checked`);
+        const st = document.getElementById(`q1_st_${i}`);
+        if (!chosen) {
+          st.textContent = 'Välj ett svar';
+          st.className = 'py-2.5 pl-2 text-xs font-semibold text-[var(--warning)]';
+        } else if (chosen.value === item.ans) {
+          correct++;
+          st.textContent = 'Rätt ✓';
+          st.className = 'py-2.5 pl-2 text-xs font-semibold text-[var(--success)]';
+        } else {
+          st.textContent = `Fel (ska vara ${item.ans === 'ratt' ? 'Rätt' : 'Fel'})`;
+          st.className = 'py-2.5 pl-2 text-xs font-semibold text-[var(--error)]';
+        }
+      });
+      document.getElementById('q1Score').textContent = `${correct} / 5 rätt!`;
+      document.getElementById('q1Facit').classList.remove('hidden');
+    });
+
+    // Q2a
+    document.getElementById('checkQ2a').addEventListener('click', () => {
+      const val = Number(document.getElementById('q2aInput').value);
+      const fb = document.getElementById('q2aFeedback');
+      if (val === 450) {
+        fb.textContent = 'Rätt! 150 km/h · 3 h = 450 km ✓';
+        fb.className = 'text-xs font-semibold text-[var(--success)]';
+      } else {
+        fb.textContent = 'Inte riktigt! Tips: sträcka = medelhastighet · tid = 150 · 3';
+        fb.className = 'text-xs font-semibold text-[var(--error)]';
+      }
+    });
+
+    // Q4 live keyword checker
+    document.getElementById('q4Input').addEventListener('input', (e) => {
+      const txt = e.target.value.toLowerCase();
+      document.querySelectorAll('#q4Badges span[data-word]').forEach(badge => {
+        const key = badge.dataset.word;
+        const found = txt.includes(key) || (key === 'tyngdkraft' && txt.includes('gravitationskraft'));
+        if (found) {
+          badge.className = 'px-2.5 py-1 rounded-full border border-[var(--success)] bg-[var(--success)] text-white font-semibold';
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] font-medium';
+        }
+      });
+    });
+
+    // Toggle Facit buttons
+    document.querySelectorAll('.toggle-facit').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.target).classList.toggle('hidden');
+      });
+    });
+
+    // Reset test
+    document.getElementById('resetTestBtn').addEventListener('click', () => {
+      renderQ1();
+      ['q1Rewrite', 'q2aInput', 'q2bInput', 'q3Input', 'q4Input', 'q5Input', 'q6Good', 'q6Bad'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('q1Score').textContent = '';
+      document.getElementById('q2aFeedback').textContent = '';
+      ['q1Facit', 'q2Facit', 'q3Facit', 'q4Facit', 'q5Facit', 'q6Facit'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('q4Input').dispatchEvent(new Event('input'));
+    });
+  </script>
+</body>
+</html>
