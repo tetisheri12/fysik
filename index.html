@@ -15,7 +15,7 @@
       --palette-bright-indigo: #473bf0;
 
       --background: #ffffff;
-      --content: #f1f8f8;
+      --content: #f4f9f9;
       --card: #ffffff;
       --border: #c3dfe0;
       --foreground: #192b5e;
@@ -45,11 +45,6 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-image: linear-gradient(180deg, #c3dfe0 0%, var(--background) 260px);
-      background-repeat: no-repeat;
-    }
-    html.dark body {
-      background-image: linear-gradient(180deg, #1b2e63 0%, var(--background) 260px);
     }
     h1, h2 {
       color: var(--heading);
@@ -704,33 +699,33 @@
           </div>
         </div>
 
-        <!-- Video 5: Introduction to Friction -->
+        <!-- Video 5: Every Physics Law Explained -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
           <div class="aspect-video bg-[var(--content)]">
-            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/9g722g9Gflg" title="Introduction to Friction for Children - Free School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/uIU4uoeNxnI" title="Every Physics Law Explained in 11 Minutes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
             <div>
-              <div class="text-xs font-semibold text-[var(--primary)]">Friktion • Good &amp; Bad Friction (Page 8 &amp; Q6)</div>
-              <div class="font-bold text-sm">Introduction to Friction for Children (Free School)</div>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Everyday examples of when we want high friction (braking, walking) vs. low friction (sliding).</p>
+              <div class="text-xs font-semibold text-[var(--primary)]">Newtons lagar &amp; Gravitation • Physics Laws Overview</div>
+              <div class="font-bold text-sm">Every Physics Law Explained in 11 Minutes</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Visual overview starting with Newton's 1st Law (0:00), Newton's 2nd Law (1:11), Newton's 3rd Law (2:20), and Universal Gravitation (3:26).</p>
             </div>
-            <a href="https://www.youtube.com/watch?v=9g722g9Gflg" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+            <a href="https://www.youtube.com/watch?v=uIU4uoeNxnI" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
           </div>
         </div>
 
-        <!-- Video 6: Sledding & Low Friction -->
+        <!-- Video 6: D__fnZx7Dmg -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
           <div class="aspect-video bg-[var(--content)]">
-            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/cM0oZ-hGg8o" title="The Fastest Sled Ride Ever! - SciShow Kids" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/D__fnZx7Dmg" title="Forces, Motion &amp; Friction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
             <div>
-              <div class="text-xs font-semibold text-[var(--primary)]">Lite friktion • Low Friction &amp; Sledding (Q6)</div>
-              <div class="font-bold text-sm">The Fastest Sled Ride Ever! (SciShow Kids)</div>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Fun look at how reducing friction makes sledding faster — directly matching the sledding example in the test answer key!</p>
+              <div class="text-xs font-semibold text-[var(--primary)]">Rörelser, krafter &amp; friktion • Chapter 3</div>
+              <div id="vid6Title" class="font-bold text-sm">Forces, Motion &amp; Friction</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Extra English video explanation covering key concepts from Chapter 3.</p>
             </div>
-            <a href="https://www.youtube.com/watch?v=cM0oZ-hGg8o" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
+            <a href="https://www.youtube.com/watch?v=D__fnZx7Dmg" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--primary)] hover:underline pt-2 inline-block">Watch on YouTube ↗</a>
           </div>
         </div>
       </div>
@@ -1023,6 +1018,12 @@
       });
       document.getElementById('q4Input').dispatchEvent(new Event('input'));
     });
+
+    // Auto-populate exact YouTube title for Video 6 via YouTube oEmbed
+    fetch('https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=D__fnZx7Dmg&format=json')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.title) document.getElementById('vid6Title').textContent = d.title; })
+      .catch(() => {});
   </script>
 </body>
 </html>
