@@ -7,43 +7,88 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f8fafc;
-      --content: #f1f5f9;
+      /* Palette: Light Blue #c3dfe0, Old Rose #bd8b9c, Deep Teal #587d71, French Blue #26408b, Bright Indigo #473bf0 */
+      --palette-light-blue: #c3dfe0;
+      --palette-old-rose: #bd8b9c;
+      --palette-deep-teal: #587d71;
+      --palette-french-blue: #26408b;
+      --palette-bright-indigo: #473bf0;
+
+      --background: #e6f2f3;
+      --content: #f1f8f8;
       --card: #ffffff;
-      --border: #e2e8f0;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #ea580c;
+      --border: #c3dfe0;
+      --foreground: #192b5e;
+      --heading: #26408b;
+      --muted-foreground: #4a6368;
+      --en-text: #26408b;
+      --primary: #473bf0;
       --primary-foreground: #ffffff;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
+      --success: #587d71;
+      --warning: #9b586e;
+      --error: #9e4765;
     }
     html.dark {
-      --background: #0f172a;
-      --content: #1e293b;
-      --card: #162033;
-      --border: #334155;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #f97316;
+      --background: #14224a;
+      --content: #26408b;
+      --card: #1c2f66;
+      --border: #3c59a6;
+      --foreground: #f2f8f8;
+      --heading: #c3dfe0;
+      --muted-foreground: #c3dfe0;
+      --en-text: #e3c1cc;
+      --primary: #8b84fa;
       --primary-foreground: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #ef4444;
+      --success: #7eb0a0;
+      --warning: #bd8b9c;
+      --error: #e29db3;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-image: linear-gradient(180deg, #c3dfe0 0%, var(--background) 260px);
+      background-repeat: no-repeat;
+    }
+    html.dark body {
+      background-image: linear-gradient(180deg, #1b2e63 0%, var(--background) 260px);
+    }
+    h1, h2 {
+      color: var(--heading);
+    }
+    .palette-bar {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        #c3dfe0 0%, #c3dfe0 20%,
+        #bd8b9c 20%, #bd8b9c 40%,
+        #587d71 40%, #587d71 60%,
+        #26408b 60%, #26408b 80%,
+        #473bf0 80%, #473bf0 100%
+      );
     }
     .tab-btn.active {
-      background-color: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      background-color: #473bf0;
+      color: #ffffff;
+      border-color: #473bf0;
     }
-    .en-hint { display: none; }
+    html.dark .bg-\[var\(--primary\)\] {
+      background-color: #473bf0 !important;
+    }
+    html.dark .bg-\[var\(--success\)\] {
+      background-color: #587d71 !important;
+    }
+    .en-hint {
+      display: none;
+      color: var(--en-text) !important;
+    }
     body.show-en .en-hint { display: block; }
-    .en-hint-inline { display: none; }
+    .en-hint-inline {
+      display: none;
+      color: var(--en-text) !important;
+    }
     body.show-en .en-hint-inline { display: inline; }
+    .tab-btn.active .en-hint-inline {
+      color: #c3dfe0 !important;
+    }
     .flip-card { perspective: 1000px; }
     .flip-inner {
       transition: transform 0.45s;
@@ -60,25 +105,28 @@
 <body class="show-en bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
   <div class="max-w-4xl mx-auto px-4 py-6 space-y-5">
     <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Spektrum Fysik 4–6 • Kapitel 3</div>
-        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Rörelser och krafter – Studieguide</h1>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
-          Läs sammanfattningen, öva begrepp, testa formler, se videor och gör hela övningsprovet!
-        </p>
-        <p class="en-hint text-xs italic text-[var(--primary)] mt-0.5">
-          Motion and Forces – Study Guide: Read the summary, practice vocabulary, try the formulas, watch videos, and take the full practice test!
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <label class="inline-flex items-center gap-2 text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none">
-          <input id="enToggle" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4" />
-          <span>English</span>
-        </label>
-        <button id="themeToggle" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none">
-          🌙 Dark
-        </button>
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+      <div class="palette-bar"></div>
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#c3dfe0] text-[#26408b]">Spektrum Fysik 4–6 • Kapitel 3</div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1.5">Rörelser och krafter – Studieguide</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Läs sammanfattningen, öva begrepp, testa formler, se videor och gör hela övningsprovet!
+          </p>
+          <p class="en-hint text-xs italic mt-0.5">
+            Motion and Forces – Study Guide: Read the summary, practice vocabulary, try the formulas, watch videos, and take the full practice test!
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-2 text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none">
+            <input id="enToggle" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4" />
+            <span>English</span>
+          </label>
+          <button id="themeToggle" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer select-none">
+            🌙 Dark
+          </button>
+        </div>
       </div>
     </header>
 
@@ -154,7 +202,6 @@
             <div class="en-hint text-xs italic text-[var(--primary)]">Speed – measured in m/s or km/h</div>
           </div>
         </div>
-        
         <div class="p-3.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--content)] text-center space-y-1">
           <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Viktig formel till provet / Key Formula</div>
           <div class="text-base sm:text-lg font-bold font-mono">sträcka = hastighet · tid</div>
@@ -344,7 +391,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <button id="prevCard" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm font-medium cursor-pointer">← Föregående</button>
           <div class="flex gap-2">
-            <button id="markPractice" class="px-3.5 py-2 rounded-lg border border-[var(--warning)] text-[var(--warning)] bg-[var(--card)] text-xs sm:text-sm font-semibold cursor-pointer">Öva igen <span class="en-hint-inline text-xs">(Again)</span></button>
+            <button id="markPractice" class="px-3.5 py-2 rounded-lg border-2 border-[#bd8b9c] text-[var(--warning)] bg-[var(--card)] text-xs sm:text-sm font-semibold cursor-pointer">Öva igen <span class="en-hint-inline text-xs">(Again)</span></button>
             <button id="markKnown" class="px-3.5 py-2 rounded-lg bg-[var(--success)] text-white text-xs sm:text-sm font-semibold cursor-pointer">Kan jag! ✓ <span class="en-hint-inline text-xs">(Got it)</span></button>
           </div>
           <button id="nextCard" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm font-medium cursor-pointer">Nästa →</button>
